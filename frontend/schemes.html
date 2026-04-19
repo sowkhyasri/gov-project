@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Scheme Recommendations – Automated Government Scheme Recommendation System</title>
+  <meta name="description"
+    content="View your personalized government scheme recommendations with match scores, benefits and how to apply." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body class="dashboard-body">
+  <div class="bg-animation subtle">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏛️</div>
+        <div class="logo-text">
+          <span class="logo-main">GovScheme AI</span>
+          <span class="logo-sub">Automated Scheme Recommender</span>
+        </div>
+      </a>
+      <div class="nav-links">
+        <a href="profile.html" class="nav-link">My Profile</a>
+        <a href="schemes.html" class="nav-link active">Recommendations</a>
+        <span class="nav-user-badge" id="userNameBadge"></span>
+        <button class="btn-print-nav" onclick="window.print()" title="Print recommendations">🖨️ Print</button>
+        <button class="btn-download-nav" onclick="downloadReport()" title="Download PDF">⬇️ Download</button>
+        <button class="nav-link btn-logout" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="schemes-layout">
+    <!-- Filter Sidebar -->
+    <aside class="schemes-sidebar">
+      <div class="filter-section">
+        <h3 class="filter-title">🔍 Filter Schemes</h3>
+
+        <div class="filter-group">
+          <label class="filter-label">Search</label>
+          <input type="text" id="searchInput" class="filter-input" placeholder="Search schemes..."
+            onInput="filterSchemes()" />
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Category</label>
+          <select id="categoryFilter" class="filter-input" onchange="filterSchemes()">
+            <option value="">All Categories</option>
+            <option value="Agriculture">Agriculture</option>
+            <option value="Health">Health</option>
+            <option value="Education">Education</option>
+            <option value="Financial Inclusion">Financial Inclusion</option>
+            <option value="Housing">Housing</option>
+            <option value="Employment">Employment</option>
+            <option value="Women Empowerment">Women Empowerment</option>
+            <option value="Insurance">Insurance</option>
+            <option value="Pension">Pension</option>
+            <option value="Skill Development">Skill Development</option>
+            <option value="Entrepreneurship">Entrepreneurship</option>
+            <option value="Social Security">Social Security</option>
+            <option value="Girl Child">Girl Child</option>
+            <option value="Women & Child">Women & Child</option>
+            <option value="Urban Livelihood">Urban Livelihood</option>
+            <option value="Labour & Employment">Labour & Employment</option>
+            <option value="Food Security">Food Security</option>
+            <option value="Artisan & Craftsmen">Artisan & Craftsmen</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Minimum Match %</label>
+          <input type="range" id="matchFilter" class="match-slider" min="0" max="100" value="0"
+            onInput="updateMatchFilter(this)" />
+          <div class="slider-labels">
+            <span>0%</span>
+            <span id="matchFilterValue" class="slider-val">Any</span>
+            <span>100%</span>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Ministry</label>
+          <select id="ministryFilter" class="filter-input" onchange="filterSchemes()">
+            <option value="">All Ministries</option>
+          </select>
+        </div>
+
+        <button class="btn-clear-filter" onclick="clearFilters()">Clear All Filters</button>
+      </div>
+
+      <div class="schemes-summary-box">
+        <div class="summary-title">Your Profile Summary</div>
+        <div id="profileSummary" class="profile-summary-list"></div>
+        <a href="profile.html" class="btn-edit-profile">✏️ Edit Profile</a>
+      </div>
+    </aside>
+
+    <!-- Main Schemes Area -->
+    <main class="schemes-main">
+      <!-- Back Button -->
+      <a href="profile.html" class="back-btn" style="margin-bottom:16px;display:inline-flex;"><span
+          class="back-btn-arrow">←</span> Back to Profile</a>
+      <!-- Results Header -->
+      <div class="results-header">
+        <div class="results-info">
+          <h1 class="results-title">
+            Your Recommended Schemes
+            <span class="results-count" id="resultsCount">0 found</span>
+          </h1>
+          <p class="results-subtitle" id="resultsSubtitle">Based on your profile, here are the government
+            schemes you are most eligible for</p>
+        </div>
+        <div class="results-actions">
+          <button class="btn-action" onclick="window.print()" title="Print all schemes">
+            🖨️ Print
+          </button>
+          <button class="btn-action btn-action-download" onclick="downloadReport()">
+            ⬇️ Download PDF
+          </button>
+          <button class="btn-action btn-action-refresh" onclick="refreshRecommendations()">
+            🔄 Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Match Score Legend -->
+      <div class="match-legend">
+        <span class="legend-item"><span class="legend-dot dot-excellent"></span> 80%+ Excellent Match</span>
+        <span class="legend-item"><span class="legend-dot dot-good"></span> 60-79% Good Match</span>
+        <span class="legend-item"><span class="legend-dot dot-fair"></span> 40-59% Fair Match</span>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="loading-state" style="display:none;">
+        <div class="loading-spinner-large"></div>
+        <p>AI is analyzing your profile...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <div class="empty-icon">🔍</div>
+        <h3>No Schemes Found</h3>
+        <p>Try adjusting your profile or filters to see more recommendations.</p>
+        <a href="profile.html" class="btn-primary">Update Profile</a>
+      </div>
+
+      <!-- Schemes Grid -->
+      <div id="schemesGrid" class="schemes-grid"></div>
+    </main>
+  </div>
+
+  <!-- Scheme Detail Modal -->
+  <div id="schemeModal" class="modal-overlay" style="display:none;" onclick="closeModal(event)">
+    <div class="modal-card" id="modalContent">
+      <!-- Filled by JS -->
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    const token = localStorage.getItem('schemeToken');
+    const user = JSON.parse(localStorage.getItem('schemeUser') || '{}');
+    if (!token) window.location.href = 'login.html';
+
+    document.getElementById('userNameBadge').textContent = user.fullName || 'User';
+
+    let allSchemes = [];
+    let filteredSchemes = [];
+
+    // Load results
+    async function loadResults() {
+      document.getElementById('loadingState').style.display = 'flex';
+
+      const stored = localStorage.getItem('schemeResults');
+      const profile = JSON.parse(localStorage.getItem('schemeProfile') || '{}');
+
+      // Show profile summary
+      renderProfileSummary(profile);
+
+      // Check URL for category param
+      const urlParams = new URLSearchParams(window.location.search);
+      const categoryParam = urlParams.get('category');
+      if (categoryParam) {
+        document.getElementById('categoryFilter').value = categoryParam;
+      }
+
+      if (stored && Object.keys(profile).length > 0) {
+        const data = JSON.parse(stored);
+        allSchemes = data.recommendations || [];
+
+        // Populate ministry filter
+        const ministries = [...new Set(allSchemes.map(s => s.ministry))];
+        const mFilter = document.getElementById('ministryFilter');
+        ministries.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m; opt.textContent = m;
+          mFilter.appendChild(opt);
+        });
+
+        document.getElementById('loadingState').style.display = 'none';
+        filterSchemes();
+      } else {
+        // Fetch all schemes if no profile
+        try {
+          const res = await fetch('/api/schemes/all');
+          const data = await res.json();
+          allSchemes = data.schemes.map(s => ({ ...s, confidence: 70 }));
+          document.getElementById('loadingState').style.display = 'none';
+          filterSchemes();
+        } catch (e) {
+          document.getElementById('loadingState').style.display = 'none';
+          document.getElementById('emptyState').style.display = 'block';
+        }
+      }
+    }
+
+    function renderProfileSummary(profile) {
+      if (!Object.keys(profile).length) {
+        document.getElementById('profileSummary').innerHTML = '<p class="summary-empty">No profile saved. <a href="profile.html">Add details</a> for personalized results.</p>';
+        return;
+      }
+      const items = [
+        { label: 'Age', value: profile.age ? profile.age + ' years' : '-' },
+        { label: 'Gender', value: profile.gender || '-' },
+        { label: 'Category', value: profile.category || '-' },
+        { label: 'Occupation', value: profile.occupation || '-' },
+        { label: 'Location', value: profile.location || '-' },
+        { label: 'Income', value: profile.income ? '₹' + parseInt(profile.income).toLocaleString('en-IN') : '-' },
+        { label: 'Education', value: profile.education || '-' }
+      ];
+      document.getElementById('profileSummary').innerHTML = items.map(i =>
+        `<div class="summary-item"><span class="summary-label">${i.label}</span><span class="summary-value">${i.value}</span></div>`
+      ).join('');
+    }
+
+    function filterSchemes() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      const ministry = document.getElementById('ministryFilter').value;
+      const minMatch = parseInt(document.getElementById('matchFilter').value) || 0;
+
+      filteredSchemes = allSchemes.filter(s => {
+        if (search && !s.name.toLowerCase().includes(search) && !s.description.toLowerCase().includes(search)) return false;
+        if (category && s.category !== category) return false;
+        if (ministry && s.ministry !== ministry) return false;
+        if (s.confidence < minMatch) return false;
+        return true;
+      });
+
+      renderSchemes(filteredSchemes);
+    }
+
+    function updateMatchFilter(el) {
+      document.getElementById('matchFilterValue').textContent = el.value > 0 ? el.value + '%+' : 'Any';
+      filterSchemes();
+    }
+
+    function clearFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = '';
+      document.getElementById('ministryFilter').value = '';
+      document.getElementById('matchFilter').value = 0;
+      document.getElementById('matchFilterValue').textContent = 'Any';
+      filterSchemes();
+    }
+
+    function renderSchemes(schemes) {
+      const grid = document.getElementById('schemesGrid');
+      const count = document.getElementById('resultsCount');
+
+      count.textContent = schemes.length + ' found';
+
+      if (!schemes.length) {
+        grid.innerHTML = '';
+        document.getElementById('emptyState').style.display = 'block';
+        return;
+      }
+      document.getElementById('emptyState').style.display = 'none';
+
+      grid.innerHTML = schemes.map((s, i) => {
+        const matchClass = s.confidence >= 80 ? 'match-excellent' : s.confidence >= 60 ? 'match-good' : 'match-fair';
+        const matchLabel = s.confidence >= 80 ? 'Excellent Match' : s.confidence >= 60 ? 'Good Match' : 'Fair Match';
+        const categoryColors = {
+          'Agriculture': '#16a34a', 'Health': '#dc2626', 'Education': '#7c3aed',
+          'Financial Inclusion': '#d97706', 'Housing': '#2563eb', 'Employment': '#0891b2',
+          'Insurance': '#6d28d9', 'Pension': '#b45309', 'Skill Development': '#059669',
+          'Entrepreneurship': '#db2777', 'Social Security': '#4f46e5', 'Women & Child': '#ec4899',
+          'Girl Child': '#f43f5e', 'Food Security': '#7c2d12', 'Labour & Employment': '#1d4ed8'
+        };
+        const catColor = categoryColors[s.category] || '#64748b';
+
+        return `
+        <div class="scheme-card" id="scheme-${s.id}" onclick="openSchemeDetail(${s.id})" style="animation-delay: ${i * 50}ms">
+          <div class="scheme-card-header">
+            <div class="scheme-category-tag" style="background: ${catColor}20; color: ${catColor}; border-color: ${catColor}40">${s.category}</div>
+            <div class="match-badge ${matchClass}">
+              <div class="match-circle-mini">
+                <svg viewBox="0 0 36 36" width="44" height="44">
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                  <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="3"
+                    stroke-dasharray="${s.confidence} 100" stroke-dashoffset="25" stroke-linecap="round"/>
+                </svg>
+                <span>${s.confidence}%</span>
+              </div>
+              <span>${matchLabel}</span>
+            </div>
+          </div>
+
+          <div class="scheme-card-body">
+            <h3 class="scheme-card-name">${s.name}</h3>
+            <div class="scheme-ministry">🏛️ ${s.ministry}</div>
+            <p class="scheme-card-desc">${s.description.substring(0, 140)}...</p>
+            
+            <div class="scheme-benefits-preview">
+              <div class="benefits-label">Key Benefits:</div>
+              <ul class="benefits-mini-list">
+                ${s.benefits.slice(0, 3).map(b => `<li>✓ ${b}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="scheme-card-footer">
+            <button class="btn-view-scheme" onclick="openSchemeDetail(${s.id}); event.stopPropagation();">
+              View Details & Apply
+            </button>
+            <a href="${s.official_website}" target="_blank" class="btn-official" onclick="event.stopPropagation();">
+              🔗 Official Site
+            </a>
+          </div>
+          <div class="scheme-card-tags">
+            ${s.tags?.slice(0, 3).map(t => `<span class="tag">${t}</span>`).join('') || ''}
+          </div>
+        </div>`;
+      }).join('');
+
+      // Animate cards
+      grid.querySelectorAll('.scheme-card').forEach((card, i) => {
+        setTimeout(() => card.classList.add('scheme-card-visible'), i * 40);
+      });
+    }
+
+    function openSchemeDetail(id) {
+      const scheme = allSchemes.find(s => s.id === id);
+      if (!scheme) return;
+
+      const matchClass = scheme.confidence >= 80 ? 'match-excellent' : scheme.confidence >= 60 ? 'match-good' : 'match-fair';
+
+      document.getElementById('modalContent').innerHTML = `
+        <div class="modal-header">
+          <div class="modal-ministry">🏛️ ${scheme.ministry}</div>
+          <button class="modal-close" onclick="document.getElementById('schemeModal').style.display='none'">✕</button>
+        </div>
+        
+        <div class="modal-title-section">
+          <h2 class="modal-title">${scheme.name}</h2>
+          <div class="modal-match ${matchClass}">
+            <div class="match-ring-large">
+              <svg viewBox="0 0 36 36" width="70" height="70">
+                <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="2.5" opacity="0.2"/>
+                <circle cx="18" cy="18" r="14" fill="none" stroke="currentColor" stroke-width="2.5"
+                  stroke-dasharray="${scheme.confidence} 100" stroke-dashoffset="25" stroke-linecap="round"/>
+              </svg>
+              <span>${scheme.confidence}%</span>
+            </div>
+            <div>
+              <div class="modal-match-label">Match Score</div>
+              <div class="modal-match-grade">${scheme.confidence >= 80 ? 'Excellent' : scheme.confidence >= 60 ? 'Good' : 'Fair'}</div>
+            </div>
+          </div>
+        </div>
+
+        <p class="modal-desc">${scheme.description}</p>
+
+        <div class="modal-tabs">
+          <button class="modal-tab active" onclick="switchTab('benefits', this)">🎁 Benefits</button>
+          <button class="modal-tab" onclick="switchTab('documents', this)">📄 Documents</button>
+          <button class="modal-tab" onclick="switchTab('howToApply', this)">📝 How to Apply</button>
+        </div>
+
+        <div id="tab-benefits" class="modal-tab-content active">
+          <ul class="modal-benefits-list">
+            ${scheme.benefits.map(b => `<li><span class="benefit-check">✓</span><span>${b}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div id="tab-documents" class="modal-tab-content" style="display:none;">
+          <ul class="modal-docs-list">
+            ${scheme.documents_required.map(d => `<li><span class="doc-icon">📌</span><span>${d}</span></li>`).join('')}
+          </ul>
+          <div class="digilocker-hint">
+            <span>🔐</span>
+            <span>Many of these documents are available in your <strong>DigiLocker</strong>. <a href="profile.html">Connect DigiLocker</a> for faster applications.</span>
+          </div>
+        </div>
+
+        <div id="tab-howToApply" class="modal-tab-content" style="display:none;">
+          <div class="how-to-apply-box">
+            <p>${scheme.how_to_apply}</p>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <a href="${scheme.official_website}" target="_blank" class="btn-official-large">
+            🔗 Visit Official Website to Apply
+          </a>
+          <button class="btn-print-modal" onclick="printScheme(${scheme.id})">
+            🖨️ Print
+          </button>
+          <button class="btn-download-modal" onclick="downloadScheme(${scheme.id})">
+            ⬇️ Download
+          </button>
+        </div>
+        <div class="modal-scheme-tags">
+          ${scheme.tags?.map(t => `<span class="tag">${t}</span>`).join('') || ''}
+        </div>
+      `;
+
+      document.getElementById('schemeModal').style.display = 'flex';
+    }
+
+    function closeModal(event) {
+      if (event.target === document.getElementById('schemeModal')) {
+        document.getElementById('schemeModal').style.display = 'none';
+      }
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.modal-tab-content').forEach(t => t.style.display = 'none');
+      btn.classList.add('active');
+      document.getElementById('tab-' + tabName).style.display = 'block';
+    }
+
+    function printScheme(id) {
+      const scheme = allSchemes.find(s => s.id === id);
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <html><head><title>${scheme.name}</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 20px; }
+          h1 { color: #1e40af; } .badge { background: #dbeafe; padding: 4px 10px; border-radius: 20px; }
+          ul { line-height: 2; } .section { margin: 20px 0; }
+          h3 { color: #1e3a5f; border-bottom: 2px solid #dbeafe; padding-bottom: 5px; }
+          .footer { margin-top: 30px; font-size: 12px; color: #64748b; }
+        </style></head><body>
+        <div style="display:flex;align-items:center;margin-bottom:20px;">
+          <div style="font-size:30px;margin-right:10px;">🏛️</div>
+          <div><h2 style="margin:0">GovScheme AI</h2><div style="color:#64748b;font-size:12px;">Automated Government Scheme Report</div></div>
+        </div>
+        <h1>${scheme.name}</h1>
+        <p><span class="badge">${scheme.category}</span> | Ministry: ${scheme.ministry}</p>
+        <p><strong>Match Score: ${scheme.confidence}%</strong></p>
+        <p>${scheme.description}</p>
+        <div class="section"><h3>🎁 Key Benefits</h3><ul>${scheme.benefits.map(b => `<li>${b}</li>`).join('')}</ul></div>
+        <div class="section"><h3>📄 Documents Required</h3><ul>${scheme.documents_required.map(d => `<li>${d}</li>`).join('')}</ul></div>
+        <div class="section"><h3>📝 How to Apply</h3><p>${scheme.how_to_apply}</p></div>
+        <div class="section"><a href="${scheme.official_website}">${scheme.official_website}</a></div>
+        <div class="footer">Generated by GovScheme AI – Automated Government Scheme Recommendation System | Data sourced from National Portal of India | ${new Date().toLocaleDateString('en-IN')}</div>
+        </body></html>
+      `);
+      win.document.close();
+      win.print();
+    }
+
+    function downloadScheme(id) {
+      printScheme(id);
+    }
+
+    function downloadReport() {
+      const profile = JSON.parse(localStorage.getItem('schemeProfile') || '{}');
+      const schemes = filteredSchemes.length ? filteredSchemes : allSchemes;
+      const win = window.open('', '_blank');
+      win.document.write(`
+        <html><head><title>GovScheme AI - My Recommendations</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 30px; }
+          .header { border-bottom: 3px solid #1e40af; padding-bottom: 15px; margin-bottom: 25px; }
+          h2 { color: #1e40af; } .scheme { border: 1px solid #e2e8f0; padding: 20px; margin: 15px 0; border-radius: 8px; page-break-inside: avoid; }
+          .match-score { background: #dbeafe; color: #1e40af; padding: 4px 12px; border-radius: 20px; font-weight: bold; display: inline-block; }
+          ul { line-height: 1.8; } h3 { color: #1e3a5f; margin-bottom: 8px; }
+          .category { background: #f0fdf4; color: #166534; padding: 3px 10px; border-radius: 12px; font-size: 13px; }
+          .footer { margin-top: 30px; font-size: 12px; color: #64748b; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+          .profile-box { background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+          .profile-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+          .profile-item { font-size: 13px; }
+          .profile-label { color: #64748b; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+          .profile-value { font-weight: 600; color: #1e293b; }
+        </style></head><body>
+        <div class="header">
+          <h1>🏛️ Automated Government Scheme Recommendation System – My Recommendations</h1>
+          <p>Report generated on: ${new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}</p>
+        </div>
+
+        ${Object.keys(profile).length ? `
+        <div class="profile-box">
+          <h3>📋 My Profile</h3>
+          <div class="profile-grid">
+            <div class="profile-item"><div class="profile-label">Age</div><div class="profile-value">${profile.age || '-'} years</div></div>
+            <div class="profile-item"><div class="profile-label">Gender</div><div class="profile-value">${profile.gender || '-'}</div></div>
+            <div class="profile-item"><div class="profile-label">Category</div><div class="profile-value">${profile.category || '-'}</div></div>
+            <div class="profile-item"><div class="profile-label">Occupation</div><div class="profile-value">${profile.occupation || '-'}</div></div>
+            <div class="profile-item"><div class="profile-label">Location</div><div class="profile-value">${profile.location || '-'}</div></div>
+            <div class="profile-item"><div class="profile-label">Education</div><div class="profile-value">${profile.education || '-'}</div></div>
+          </div>
+        </div>` : ''}
+
+        <h2>📋 ${schemes.length} Recommended Schemes</h2>
+
+        ${schemes.map((s, i) => `
+          <div class="scheme">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+              <h3>${i + 1}. ${s.name}</h3>
+              <span class="match-score">Match: ${s.confidence}%</span>
+            </div>
+            <span class="category">${s.category}</span>
+            <p style="color:#64748b;font-size:13px;margin-top:5px;">🏛️ ${s.ministry}</p>
+            <p>${s.description}</p>
+            <h4>🎁 Benefits:</h4>
+            <ul style="font-size:14px;">${s.benefits.map(b => `<li>${b}</li>`).join('')}</ul>
+            <h4>📄 Documents Required:</h4>
+            <ul style="font-size:14px;">${s.documents_required.map(d => `<li>${d}</li>`).join('')}</ul>
+            <h4>📝 How to Apply:</h4>
+            <p style="font-size:14px;">${s.how_to_apply}</p>
+            <p><strong>Official Website:</strong> <a href="${s.official_website}">${s.official_website}</a></p>
+          </div>
+        `).join('')}
+
+        <div class="footer">
+          <p>Generated by GovScheme AI – Automated Government Scheme Recommendation System | Data sourced from National Portal of India (india.gov.in)</p>
+          <p>Disclaimer: This is an informational tool. Please verify eligibility at the official government portals before applying.</p>
+        </div>
+        </body></html>
+      `);
+      win.document.close();
+      win.print();
+    }
+
+    async function refreshRecommendations() {
+      const profile = JSON.parse(localStorage.getItem('schemeProfile') || '{}');
+      if (!Object.keys(profile).length) {
+        window.location.href = 'profile.html';
+        return;
+      }
+      document.getElementById('loadingState').style.display = 'flex';
+      document.getElementById('schemesGrid').innerHTML = '';
+      try {
+        const res = await fetch('/api/schemes/recommend', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+          body: JSON.stringify(profile)
+        });
+        const data = await res.json();
+        localStorage.setItem('schemeResults', JSON.stringify(data));
+        allSchemes = data.recommendations || [];
+        document.getElementById('loadingState').style.display = 'none';
+        filterSchemes();
+      } catch (e) {
+        document.getElementById('loadingState').style.display = 'none';
+      }
+    }
+
+    // Init
+    loadResults();
+  </script>
+</body>
+
+</html>

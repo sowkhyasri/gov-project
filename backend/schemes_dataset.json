@@ -1,0 +1,802 @@
+[
+  {
+    "id": 1,
+    "name": "Pradhan Mantri Jan Dhan Yojana (PMJDY)",
+    "ministry": "Ministry of Finance",
+    "category": "Financial Inclusion",
+    "description": "National mission for financial inclusion to ensure access to financial services, namely Banking/Savings & Deposit Accounts, Remittance, Credit, Insurance, Pension.",
+    "benefits": [
+      "Zero balance savings bank account",
+      "RuPay Debit Card with accident insurance of ₹2 lakh",
+      "Overdraft facility up to ₹10,000",
+      "Life insurance cover of ₹30,000",
+      "Direct benefit transfer of government schemes"
+    ],
+    "eligibility": {
+      "age_min": 10,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Any"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Voter ID / Driving License / Passport (any one)",
+      "Passport-size photograph"
+    ],
+    "how_to_apply": "Visit any bank branch or Business Correspondent (Bank Mitra) outlet. Fill the account opening form (available at bank branches and on bank websites). Submit with required documents. Account is opened instantly.",
+    "official_website": "https://pmjdy.gov.in",
+    "tags": ["banking", "financial", "savings", "insurance"]
+  },
+  {
+    "id": 2,
+    "name": "Pradhan Mantri Ujjwala Yojana (PMUY)",
+    "ministry": "Ministry of Petroleum & Natural Gas",
+    "category": "Women Empowerment",
+    "description": "Scheme to provide LPG connections to women from Below Poverty Line (BPL) households to replace unclean cooking fuels.",
+    "benefits": [
+      "Free LPG connection with deposit-free cylinder",
+      "₹1,600 financial assistance per connection",
+      "First refill and hotplate provided free",
+      "Reduction in indoor air pollution"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 100,
+      "gender": ["Female"],
+      "income_max": 200000,
+      "education": ["Any"],
+      "occupation": ["Any"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "BPL Ration Card",
+      "Bank Account Details",
+      "Self-declaration of not having LPG connection"
+    ],
+    "how_to_apply": "Visit the nearest LPG distributor. Fill the KYC form. Submit BPL card and Aadhaar. The connection is provided after verification.",
+    "official_website": "https://pmuy.gov.in",
+    "tags": ["lpg", "cooking", "women", "BPL", "poverty"]
+  },
+  {
+    "id": 3,
+    "name": "Pradhan Mantri Awas Yojana - Gramin (PMAY-G)",
+    "ministry": "Ministry of Rural Development",
+    "category": "Housing",
+    "description": "Provides financial assistance to rural poor for construction of pucca houses with basic amenities.",
+    "benefits": [
+      "₹1.20 lakh assistance in plain areas",
+      "₹1.30 lakh assistance in hilly/difficult areas",
+      "Toilet construction assistance under SBM",
+      "MGNREGS wages for unskilled labour",
+      "Piped water connection under Jal Jeevan Mission"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 300000,
+      "education": ["Any"],
+      "occupation": ["Farmer", "Labourer", "Self-Employed", "Unemployed"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "BPL Certificate",
+      "Bank Account Details",
+      "Land documents",
+      "SECC-2011 data registration"
+    ],
+    "how_to_apply": "Register on AwaasSoft portal or visit Gram Panchayat. Submit application with documents. Selection based on SECC-2011 data. Funds directly transferred to bank account.",
+    "official_website": "https://pmayg.nic.in",
+    "tags": ["housing", "rural", "BPL", "pucca house"]
+  },
+  {
+    "id": 4,
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "ministry": "Ministry of Agriculture & Farmers Welfare",
+    "category": "Agriculture",
+    "description": "Income support scheme providing ₹6,000 per year to small and marginal farmer families.",
+    "benefits": [
+      "₹6,000 per year in 3 equal installments of ₹2,000",
+      "Direct bank transfer every 4 months",
+      "Coverage for all landholding farmers"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Farmer"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Land records / Khasra-Khatauni",
+      "Bank Account Details",
+      "Mobile Number"
+    ],
+    "how_to_apply": "Register on PM-KISAN portal (pmkisan.gov.in) or visit Common Service Centre (CSC). Submit land records and Aadhaar. After verification, funds credited directly.",
+    "official_website": "https://pmkisan.gov.in",
+    "tags": ["farmer", "agriculture", "income support", "rural"]
+  },
+  {
+    "id": 5,
+    "name": "Ayushman Bharat - Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+    "ministry": "Ministry of Health & Family Welfare",
+    "category": "Health",
+    "description": "World's largest health insurance scheme providing health cover of ₹5 lakh per family per year for secondary and tertiary care hospitalization.",
+    "benefits": [
+      "Health cover of ₹5 lakh per family per year",
+      "Cashless and paperless treatment",
+      "Pre and post-hospitalization coverage",
+      "1,929+ treatment packages covered",
+      "No cap on family size or age"
+    ],
+    "eligibility": {
+      "age_min": 0,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 300000,
+      "education": ["Any"],
+      "occupation": ["Any"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Ration Card",
+      "SECC/RSBY data enrolment"
+    ],
+    "how_to_apply": "Check eligibility on mera.pmjay.gov.in. Visit nearest empanelled hospital or Common Service Centre for Ayushman card. Card generated after Aadhaar verification.",
+    "official_website": "https://pmjay.gov.in",
+    "tags": ["health", "insurance", "hospital", "medical", "BPL"]
+  },
+  {
+    "id": 6,
+    "name": "Pradhan Mantri Mudra Yojana (PMMY)",
+    "ministry": "Ministry of Finance",
+    "category": "Entrepreneurship",
+    "description": "Provides loans up to ₹10 lakh to non-corporate, non-farm small/micro enterprises.",
+    "benefits": [
+      "Shishu: loans up to ₹50,000",
+      "Kishore: loans from ₹50,001 to ₹5 lakh",
+      "Tarun: loans from ₹5 lakh to ₹10 lakh",
+      "No collateral required",
+      "Subsidized interest rates"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 65,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Self-Employed", "Business Owner"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Business Plan",
+      "Bank Statements (last 6 months)",
+      "Proof of Business Address"
+    ],
+    "how_to_apply": "Apply through any public sector bank, private bank, MFI, or NBFC. Submit loan application with business plan. Visit mudra.org.in for empanelled lenders.",
+    "official_website": "https://mudra.org.in",
+    "tags": ["business", "loan", "entrepreneur", "self-employed", "micro enterprise"]
+  },
+  {
+    "id": 7,
+    "name": "National Social Assistance Programme (NSAP)",
+    "ministry": "Ministry of Rural Development",
+    "category": "Social Security",
+    "description": "Provides financial assistance to the elderly, widows and persons with disabilities in the form of social pensions.",
+    "benefits": [
+      "Indira Gandhi National Old Age Pension: ₹200-₹500/month",
+      "Indira Gandhi National Widow Pension: ₹300/month",
+      "Indira Gandhi National Disability Pension: ₹300/month",
+      "National Family Benefit Scheme: ₹20,000 lump sum"
+    ],
+    "eligibility": {
+      "age_min": 60,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 100000,
+      "education": ["Any"],
+      "occupation": ["Unemployed", "Retired", "Labourer"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Age Proof",
+      "BPL Certificate",
+      "Bank Account Details"
+    ],
+    "how_to_apply": "Apply at Gram Panchayat/Municipal Office. Submit age proof and BPL certificate. District Social Welfare Office verifies and approves.",
+    "official_website": "https://nsap.nic.in",
+    "tags": ["pension", "elderly", "widow", "disability", "social security"]
+  },
+  {
+    "id": 8,
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "ministry": "Ministry of Finance",
+    "category": "Girl Child",
+    "description": "Small deposit scheme for the girl child to meet education and marriage expenses.",
+    "benefits": [
+      "High interest rate (currently 8.2% p.a.)",
+      "Tax exemption under Section 80C",
+      "Partial withdrawal for education after 18 years",
+      "Maturity at 21 years of account opening"
+    ],
+    "eligibility": {
+      "age_min": 0,
+      "age_max": 10,
+      "gender": ["Female"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Student"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Girl child's birth certificate",
+      "Parent/Guardian Aadhaar Card",
+      "Parent/Guardian PAN Card",
+      "Address Proof"
+    ],
+    "how_to_apply": "Open account at any post office or authorized bank. Fill SSY account opening form. Minimum deposit ₹250, maximum ₹1.5 lakh per year.",
+    "official_website": "https://www.india.gov.in/sukanya-samriddhi-yojna",
+    "tags": ["girl child", "savings", "education", "marriage", "tax benefit"]
+  },
+  {
+    "id": 9,
+    "name": "Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)",
+    "ministry": "Ministry of Finance",
+    "category": "Insurance",
+    "description": "Life insurance scheme covering death due to any reason at a premium of ₹436 per year.",
+    "benefits": [
+      "Life cover of ₹2 lakh",
+      "Very low premium of ₹436/year",
+      "Coverage for death due to any reason",
+      "Auto-debit from bank account"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 50,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Any"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Consent-cum-Declaration Form"
+    ],
+    "how_to_apply": "Enroll through your bank branch or net banking portal. Fill enrollment form. Premium auto-debited from bank account annually.",
+    "official_website": "https://jansuraksha.gov.in",
+    "tags": ["life insurance", "low premium", "death benefit"]
+  },
+  {
+    "id": 10,
+    "name": "Pradhan Mantri Suraksha Bima Yojana (PMSBY)",
+    "ministry": "Ministry of Finance",
+    "category": "Insurance",
+    "description": "Accident insurance scheme offering risk coverage for accidental death and disability at just ₹20 per year.",
+    "benefits": [
+      "₹2 lakh for accidental death",
+      "₹2 lakh for permanent total disability",
+      "₹1 lakh for permanent partial disability",
+      "Premium just ₹20 per year"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 70,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Any"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Consent Form"
+    ],
+    "how_to_apply": "Enroll through any bank branch or via SMS. Fill the enrollment form. ₹20 premium auto-debited annually from bank account.",
+    "official_website": "https://jansuraksha.gov.in",
+    "tags": ["accident insurance", "disability", "low premium"]
+  },
+  {
+    "id": 11,
+    "name": "Atal Pension Yojana (APY)",
+    "ministry": "Ministry of Finance",
+    "category": "Pension",
+    "description": "Pension scheme for unorganized sector workers guaranteeing minimum monthly pension of ₹1,000 to ₹5,000 after age 60.",
+    "benefits": [
+      "Guaranteed pension of ₹1,000 to ₹5,000 per month after 60",
+      "Government co-contribution of 50% or ₹1,000/year for 5 years",
+      "Death benefit to spouse/nominee",
+      "Tax benefit under Section 80CCD"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 40,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Labourer", "Self-Employed", "Farmer", "Domestic Worker"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Mobile Number"
+    ],
+    "how_to_apply": "Open APY account at any bank branch or via net banking. Fill KYC form. Monthly contribution auto-debited from savings account.",
+    "official_website": "https://npscra.nsdl.co.in/scheme-details.php",
+    "tags": ["pension", "retirement", "unorganized sector", "APY"]
+  },
+  {
+    "id": 12,
+    "name": "National Scholarship Portal (NSP) Schemes",
+    "ministry": "Ministry of Education",
+    "category": "Education",
+    "description": "Various central government scholarships for SC/ST/OBC/Minority students for pre-matric, post-matric and merit-based studies.",
+    "benefits": [
+      "Pre-matric scholarship: ₹1,000-₹2,250/month",
+      "Post-matric scholarship: Full tuition fee + maintenance allowance",
+      "Top Class Education Scholarship: ₹75,000-₹1,00,000/year",
+      "Merit-cum-means scholarship for professional courses"
+    ],
+    "eligibility": {
+      "age_min": 5,
+      "age_max": 35,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 250000,
+      "education": ["Primary", "Secondary", "Higher Secondary", "Graduate", "Post-Graduate"],
+      "occupation": ["Student"],
+      "category": ["SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Caste Certificate",
+      "Income Certificate",
+      "Previous Year Mark Sheets",
+      "Bank Account Details",
+      "Institution Verification Certificate"
+    ],
+    "how_to_apply": "Register on scholarships.gov.in (NSP Portal). Fill online application form. Upload documents. Institute verifies and forwards.",
+    "official_website": "https://scholarships.gov.in",
+    "tags": ["scholarship", "SC", "ST", "OBC", "student", "education"]
+  },
+  {
+    "id": 13,
+    "name": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+    "ministry": "Ministry of Agriculture & Farmers Welfare",
+    "category": "Agriculture",
+    "description": "Crop insurance scheme providing financial support to farmers in case of crop failure due to natural calamities.",
+    "benefits": [
+      "Insurance coverage against crop failure",
+      "Very low premium: 2% for Kharif, 1.5% for Rabi",
+      "Post-harvest losses covered for 14 days",
+      "Quick claim settlement via technology"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Farmer"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Land Records / Khasra number",
+      "Bank Account Details",
+      "Crop Sowing Certificate"
+    ],
+    "how_to_apply": "Apply through nearest bank branch, CSC, or online at pmfby.gov.in. Enroll before sowing season cut-off date.",
+    "official_website": "https://pmfby.gov.in",
+    "tags": ["crop insurance", "farmer", "agriculture", "natural calamity"]
+  },
+  {
+    "id": 14,
+    "name": "Stand Up India Scheme",
+    "ministry": "Ministry of Finance / SIDBI",
+    "category": "Entrepreneurship",
+    "description": "Facilitates bank loans between ₹10 lakh and ₹1 crore to at least one SC/ST borrower and one woman borrower per bank branch.",
+    "benefits": [
+      "Loan from ₹10 lakh to ₹1 crore",
+      "Composite loan covering term loan + working capital",
+      "7-year repayment period",
+      "No collateral for SC/ST women entrepreneurs"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 65,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Self-Employed", "Business Owner"],
+      "category": ["SC", "ST", "General"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "PAN Card",
+      "Caste Certificate (for SC/ST)",
+      "Business Plan / Project Report",
+      "Proof of Business Address"
+    ],
+    "how_to_apply": "Apply at any scheduled commercial bank branch or on standupmitra.in portal. Register and apply online or visit bank directly.",
+    "official_website": "https://standupmitra.in",
+    "tags": ["SC", "ST", "women", "loan", "entrepreneur", "business"]
+  },
+  {
+    "id": 15,
+    "name": "PM SVANidhi (PM Street Vendor's AtmaNirbhar Nidhi)",
+    "ministry": "Ministry of Housing & Urban Affairs",
+    "category": "Urban Livelihood",
+    "description": "Micro-credit scheme for street vendors to avail collateral-free working capital loans.",
+    "benefits": [
+      "Initial loan of ₹10,000",
+      "Enhanced credit of ₹20,000 on timely repayment",
+      "Further enhanced credit of ₹50,000",
+      "7% interest subsidy",
+      "Digital transaction reward of ₹100/month"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 200000,
+      "education": ["Any"],
+      "occupation": ["Street Vendor", "Self-Employed"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Vending Certificate / Letter of Recommendation",
+      "Bank Account Details"
+    ],
+    "how_to_apply": "Apply via PM SVANidhi app or portal pmsvanidhi.mohua.gov.in. Or approach any lending institution (banks, MFIs). Urban Local Body verifies vending status.",
+    "official_website": "https://pmsvanidhi.mohua.gov.in",
+    "tags": ["street vendor", "urban", "micro loan", "livelihood"]
+  },
+  {
+    "id": 16,
+    "name": "Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)",
+    "ministry": "Ministry of Rural Development",
+    "category": "Employment",
+    "description": "Legal guarantee for 100 days of wage employment per financial year to rural households.",
+    "benefits": [
+      "100 days of guaranteed wage employment per year",
+      "Statutory minimum wages",
+      "Payment within 15 days via bank/post office",
+      "Unemployment allowance if work not provided",
+      "Creation of durable community assets"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Labourer", "Farmer", "Unemployed"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "MGNREGA Job Card",
+      "Bank Account / Post Office Account"
+    ],
+    "how_to_apply": "Apply for job card at Gram Panchayat. Once job card issued, submit written demand for employment. Work assigned within 15 days.",
+    "official_website": "https://nrega.nic.in",
+    "tags": ["employment", "rural", "wages", "labour", "job guarantee"]
+  },
+  {
+    "id": 17,
+    "name": "Pradhan Mantri Kaushal Vikas Yojana (PMKVY)",
+    "ministry": "Ministry of Skill Development & Entrepreneurship",
+    "category": "Skill Development",
+    "description": "Skill certification scheme to enable youth to take up industry-relevant skill training.",
+    "benefits": [
+      "Free skill training in 300+ job roles",
+      "Monetary reward after certification",
+      "Government-recognized certification",
+      "Placement assistance",
+      "Third-party assessment"
+    ],
+    "eligibility": {
+      "age_min": 15,
+      "age_max": 35,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Primary", "Secondary", "Higher Secondary"],
+      "occupation": ["Unemployed", "Student"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Educational Certificates",
+      "Bank Account Details",
+      "Passport-size Photograph"
+    ],
+    "how_to_apply": "Register on pmkvyofficial.org or visit nearest PMKVY Training Centre. Select preferred skill course. Attend training and appear for assessment.",
+    "official_website": "https://pmkvyofficial.org",
+    "tags": ["skill", "training", "youth", "employment", "certification"]
+  },
+  {
+    "id": 18,
+    "name": "Pradhan Mantri Matru Vandana Yojana (PMMVY)",
+    "ministry": "Ministry of Women & Child Development",
+    "category": "Women & Child",
+    "description": "Maternity benefit programme providing cash incentives to pregnant women and lactating mothers for first living child.",
+    "benefits": [
+      "₹5,000 cash incentive in 3 installments",
+      "Additional ₹1,000 for institutional delivery",
+      "Covers first living child",
+      "Promotes health-seeking behaviour"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 50,
+      "gender": ["Female"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Any"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "MCP Card (Mother & Child Protection Card)",
+      "Bank Account Details",
+      "Proof of pregnancy"
+    ],
+    "how_to_apply": "Register at nearest Anganwadi Centre or approved health facility within 150 days of pregnancy. Fill pmmvy.wcd.gov.in form.",
+    "official_website": "https://pmmvy.wcd.gov.in",
+    "tags": ["maternity", "pregnancy", "women", "child", "cash benefit"]
+  },
+  {
+    "id": 19,
+    "name": "e-Shram Portal (Unorganized Worker Registration)",
+    "ministry": "Ministry of Labour & Employment",
+    "category": "Labour & Employment",
+    "description": "National database of unorganized workers for better delivery of social security schemes.",
+    "benefits": [
+      "Accidental insurance cover of ₹2 lakh",
+      "Access to all social security schemes",
+      "e-Shram card issued",
+      "Priority in PM Garib Kalyan schemes"
+    ],
+    "eligibility": {
+      "age_min": 16,
+      "age_max": 59,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Labourer", "Farmer", "Domestic Worker", "Construction Worker", "Street Vendor"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Bank Account Details",
+      "Mobile linked to Aadhaar"
+    ],
+    "how_to_apply": "Self-register at eshram.gov.in or through CSC centre. Enter Aadhaar-linked mobile OTP. Fill occupational details and register.",
+    "official_website": "https://eshram.gov.in",
+    "tags": ["unorganized sector", "labour", "e-shram card", "insurance", "worker"]
+  },
+  {
+    "id": 20,
+    "name": "Beti Bachao Beti Padhao (BBBP)",
+    "ministry": "Ministry of Women & Child Development",
+    "category": "Girl Child",
+    "description": "Scheme addressing declining child sex ratio and promoting welfare and education of the girl child.",
+    "benefits": [
+      "Financial grants for girl child welfare",
+      "Education scholarships",
+      "Awareness campaigns",
+      "Improved sex ratio at birth in targeted districts"
+    ],
+    "eligibility": {
+      "age_min": 0,
+      "age_max": 18,
+      "gender": ["Female"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Student"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Birth Certificate",
+      "Parent/Guardian ID Proof",
+      "Address Proof"
+    ],
+    "how_to_apply": "Contact nearest Anganwadi centre or District Magistrate office. Enroll girl child in school. Access through state-level BBBP coordinators.",
+    "official_website": "https://wcdhry.gov.in/bbbp",
+    "tags": ["girl child", "education", "women", "gender equality"]
+  },
+  {
+    "id": 21,
+    "name": "PM Garib Kalyan Anna Yojana (PMGKAY)",
+    "ministry": "Ministry of Consumer Affairs, Food & Public Distribution",
+    "category": "Food Security",
+    "description": "Free food grain distribution scheme providing 5 kg rice/wheat per person per month to beneficiaries under NFSA.",
+    "benefits": [
+      "5 kg free food grain per person per month",
+      "Coverage of about 80 crore beneficiaries",
+      "Rice at ₹0 per kg",
+      "Wheat at ₹0 per kg"
+    ],
+    "eligibility": {
+      "age_min": 0,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 200000,
+      "education": ["Any"],
+      "occupation": ["Any"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "NFSA Ration Card (Yellow/Pink/Green)"
+    ],
+    "how_to_apply": "Automatically covered if enrolled under National Food Security Act ration card. Visit nearest Fair Price Shop (Ration Shop).",
+    "official_website": "https://dfpd.gov.in",
+    "tags": ["food", "ration", "free grain", "BPL", "NFSA"]
+  },
+  {
+    "id": 22,
+    "name": "Deen Dayal Upadhyaya Grameen Kaushalya Yojana (DDU-GKY)",
+    "ministry": "Ministry of Rural Development",
+    "category": "Skill Development",
+    "description": "Skill and placement-linked employment program for rural poor youth aged 15-35.",
+    "benefits": [
+      "Free residential skill training",
+      "Post-placement support",
+      "Stipend during training",
+      "Guaranteed placement in formal sector",
+      "Overseas placement opportunities"
+    ],
+    "eligibility": {
+      "age_min": 15,
+      "age_max": 35,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 200000,
+      "education": ["Primary", "Secondary"],
+      "occupation": ["Unemployed"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Educational Certificates",
+      "Income Certificate",
+      "Caste Certificate"
+    ],
+    "how_to_apply": "Apply at DDUGKY facilitation centre or contact state rural livelihood mission (SRLM). Register on ddugky.gov.in.",
+    "official_website": "https://ddugky.gov.in",
+    "tags": ["skill", "rural", "youth", "employment", "training", "BPL"]
+  },
+  {
+    "id": 23,
+    "name": "National Health Mission (NHM)",
+    "ministry": "Ministry of Health & Family Welfare",
+    "category": "Health",
+    "description": "Comprehensive health programme addressing healthcare needs of rural and urban populations, especially vulnerable sections.",
+    "benefits": [
+      "Free healthcare at government facilities",
+      "Free medicines and diagnostics",
+      "Janani Suraksha Yojana: ₹1,400 for institutional delivery",
+      "Free immunization",
+      "Mother and child health services"
+    ],
+    "eligibility": {
+      "age_min": 0,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 300000,
+      "education": ["Any"],
+      "occupation": ["Any"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "BPL Card (for additional benefits)"
+    ],
+    "how_to_apply": "Visit nearest government health centre, CHC, PHC, or district hospital. Services available at all government health facilities.",
+    "official_website": "https://nhm.gov.in",
+    "tags": ["health", "free healthcare", "maternity", "immunization", "rural"]
+  },
+  {
+    "id": 24,
+    "name": "Atal Tinkering Labs (ATL) - AIM",
+    "ministry": "NITI Aayog / Atal Innovation Mission",
+    "category": "Innovation & Technology",
+    "description": "Cultivates innovative thinking among students by setting up tinkering labs in schools.",
+    "benefits": [
+      "₹20 lakh grant per school for equipment",
+      "Access to 3D printers, robotics, IoT kits",
+      "Innovation training and workshops",
+      "National and global innovation competitions"
+    ],
+    "eligibility": {
+      "age_min": 6,
+      "age_max": 18,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Primary", "Secondary", "Higher Secondary"],
+      "occupation": ["Student"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "School affiliation certificate",
+      "Student enrollment proof"
+    ],
+    "how_to_apply": "Schools apply through aim.gov.in. Students enrolled in ATL-registered schools automatically get access.",
+    "official_website": "https://aim.gov.in",
+    "tags": ["innovation", "student", "technology", "school", "STEM"]
+  },
+  {
+    "id": 25,
+    "name": "PM Vishwakarma Yojana",
+    "ministry": "Ministry of MSME",
+    "category": "Artisan & Craftsmen",
+    "description": "Holistic support to artisans and craftspeople who work with their hands and tools.",
+    "benefits": [
+      "PM Vishwakarma certificate and ID card",
+      "Skill upgradation: basic (5-7 days) & advanced (15+ days)",
+      "Stipend of ₹500/day during training",
+      "Collateral-free credit up to ₹3 lakh",
+      "Modern tools support up to ₹15,000",
+      "Digital transactions incentive"
+    ],
+    "eligibility": {
+      "age_min": 18,
+      "age_max": 100,
+      "gender": ["Male", "Female", "Other"],
+      "income_max": 999999,
+      "education": ["Any"],
+      "occupation": ["Artisan", "Craftsman", "Self-Employed"],
+      "category": ["General", "SC", "ST", "OBC"],
+      "location": ["Rural", "Urban", "Semi-Urban"]
+    },
+    "documents_required": [
+      "Aadhaar Card",
+      "Mobile linked to Aadhaar",
+      "Bank Account Details",
+      "Caste Certificate (if applicable)"
+    ],
+    "how_to_apply": "Register at pmvishwakarma.gov.in via CSC or Gram Panchayat. Village Level Entrepreneur (VLE) assists with registration.",
+    "official_website": "https://pmvishwakarma.gov.in",
+    "tags": ["artisan", "craftsman", "skill", "loan", "training"]
+  }
+]

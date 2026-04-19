@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated Government Scheme Recommendation System</title>
+  <meta name="description"
+    content="Automated Government Scheme Recommendation System – Discover welfare schemes you are eligible for using AI-powered personalized recommendations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon">🏛️</div>
+        <div class="logo-text">
+          <span class="logo-main">GovScheme AI</span>
+          <span class="logo-sub">Automated Scheme Recommender</span>
+        </div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link active">Home</a>
+        <a href="login.html" class="nav-link" id="loginNavLink">Login</a>
+        <a href="signup.html" class="nav-link btn-nav-signup" id="signupNavLink">Get Started</a>
+        <a href="profile.html" class="nav-link" id="dashboardNavLink" style="display:none;">Dashboard</a>
+        <button class="nav-link btn-logout" id="logoutBtn" style="display:none;" onclick="logout()">Logout</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="pulse-dot"></span>
+        <span>AI-Powered • 25+ Central Schemes • Live Updates</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="gradient-text">Automated</span> Government<br />Scheme Recommendation
+      </h1>
+      <p class="hero-subtitle">
+        Discover welfare programs, subsidies, and benefits tailored to your profile.
+        Our intelligent system matches you with the right government schemes instantly.
+      </p>
+      <div class="hero-actions">
+        <a href="signup.html" class="btn-primary" id="heroGetStarted">
+          <span class="btn-icon">🚀</span>
+          Get Your Free Recommendations
+        </a>
+        <a href="#how-it-works" class="btn-secondary">
+          <span class="btn-icon">▶</span>
+          How it Works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-number" data-target="25">0</div>
+          <div class="stat-label">Schemes Covered</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="80">0</div>
+          <div class="stat-label">Crore+ Beneficiaries</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <div class="stat-number" data-target="99">0</div>
+          <div class="stat-label">% Accuracy</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="card-stack">
+        <div class="scheme-preview-card card-3">
+          <div class="card-ministry">Ministry of Finance</div>
+          <div class="card-name">PM Jan Dhan Yojana</div>
+          <div class="card-badge">Financial Inclusion</div>
+        </div>
+        <div class="scheme-preview-card card-2">
+          <div class="card-ministry">Ministry of Health</div>
+          <div class="card-name">Ayushman Bharat PM-JAY</div>
+          <div class="card-badge badge-health">Health Insurance</div>
+        </div>
+        <div class="scheme-preview-card card-1">
+          <div class="card-ministry">Ministry of Agriculture</div>
+          <div class="card-name">PM-KISAN Samman Nidhi</div>
+          <div class="card-badge badge-agri">Agriculture</div>
+          <div class="card-match">
+            <div class="match-ring">
+              <svg viewBox="0 0 36 36" width="60" height="60">
+                <circle cx="18" cy="18" r="15.91" fill="none" stroke="#e8f5e9" stroke-width="3" />
+                <circle cx="18" cy="18" r="15.91" fill="none" stroke="#22c55e" stroke-width="3"
+                  stroke-dasharray="92 100" stroke-dashoffset="25" stroke-linecap="round" />
+              </svg>
+              <span>92%</span>
+            </div>
+            <span class="match-label">Match Score</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories Section -->
+  <section class="categories-section">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">Schemes Across All Categories</h2>
+        <p class="section-subtitle">From agriculture to healthcare, find support in every sector of life</p>
+      </div>
+      <div class="categories-grid">
+        <div class="category-card" onclick="filterCategory('Agriculture')">
+          <div class="cat-icon">🌾</div>
+          <div class="cat-name">Agriculture</div>
+          <div class="cat-count">4 schemes</div>
+        </div>
+        <div class="category-card" onclick="filterCategory('Health')">
+          <div class="cat-icon">🏥</div>
+          <div class="cat-name">Health</div>
+          <div class="cat-count">3 schemes</div>
+        </div>
+        <div class="category-card" onclick="filterCategory('Education')">
+          <div class="cat-icon">📚</div>
+          <div class="cat-name">Education</div>
+          <div class="cat-count">3 schemes</div>
+        </div>
+        <div class="category-card" onclick="filterCategory('Financial Inclusion')">
+          <div class="cat-icon">💰</div>
+          <div class="cat-name">Financial</div>
+          <div class="cat-count">4 schemes</div>
+        </div>
+        <div class="category-card" onclick="filterCategory('Housing')">
+          <div class="cat-icon">🏠</div>
+          <div class="cat-name">Housing</div>
+          <div class="cat-count">2 schemes</div>
+        </div>
+        <div class="category-card" onclick="filterCategory('Employment')">
+          <div class="cat-icon">💼</div>
+          <div class="cat-name">Employment</div>
+          <div class="cat-count">3 schemes</div>
+        </div>
+        <div class="category-card" onclick="filterCategory('Women Empowerment')">
+          <div class="cat-icon">👩</div>
+          <div class="cat-name">Women</div>
+          <div class="cat-count">3 schemes</div>
+        </div>
+        <div class="category-card" onclick="filterCategory('Insurance')">
+          <div class="cat-icon">🛡️</div>
+          <div class="cat-name">Insurance</div>
+          <div class="cat-count">3 schemes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-container">
+      <div class="section-header">
+        <h2 class="section-title">How Our System Works</h2>
+        <p class="section-subtitle">Get personalized recommendations in just 3 simple steps</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">01</div>
+          <div class="step-icon">📝</div>
+          <h3 class="step-title">Create Your Profile</h3>
+          <p class="step-desc">Sign up and enter your personal details — age, gender, income, occupation, education, and
+            social category.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-number">02</div>
+          <div class="step-icon">🤖</div>
+          <h3 class="step-title">AI Analysis</h3>
+          <p class="step-desc">Our ML engine analyzes your profile against eligibility criteria of 25+ central
+            government schemes.</p>
+        </div>
+        <div class="step-arrow">→</div>
+        <div class="step-card">
+          <div class="step-number">03</div>
+          <div class="step-icon">✨</div>
+          <h3 class="step-title">Get Recommendations</h3>
+          <p class="step-desc">Receive a ranked list of schemes with match scores, benefits, documents needed, and how
+            to apply.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="section-container">
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">🔐</div>
+          <h4>DigiLocker Integration</h4>
+          <p>Connect your DigiLocker for seamless document verification and access</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📊</div>
+          <h4>Match Score Analysis</h4>
+          <p>See exactly how well you match each scheme with AI confidence scores</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🖨️</div>
+          <h4>Print & Download</h4>
+          <p>Download your recommendations as PDF or print for offline reference</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🔗</div>
+          <h4>Official Website Links</h4>
+          <p>Direct links to official government portals for accurate applications</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">📋</div>
+          <h4>Application Guidance</h4>
+          <p>Step-by-step instructions on how to apply for each scheme</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">🇮🇳</div>
+          <h4>All Central Schemes</h4>
+          <p>Comprehensive database of all major central government welfare programs</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="section-container">
+      <div class="cta-card">
+        <div class="cta-emblem">🇮🇳</div>
+        <h2 class="cta-title">Start Your Scheme Journey Today</h2>
+        <p class="cta-subtitle">Join lakhs of citizens who have discovered their eligible government benefits through
+          our Automated Scheme Recommendation System</p>
+        <a href="signup.html" class="btn-primary btn-large" id="ctaGetStarted">
+          <span class="btn-icon">🚀</span>
+          Create Free Account
+        </a>
+        <p class="cta-note">No fee • No middleman • Instant results</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="footer-logo">🏛️ GovScheme AI</div>
+        <p>Automated Government Scheme Recommendation System – A digital bridge between citizens and welfare programs.
+          Not affiliated with the Government of India.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="schemes.html">All Schemes</a>
+      </div>
+      <div class="footer-links">
+        <h4>Official Portals</h4>
+        <a href="https://www.india.gov.in" target="_blank">India.gov.in</a>
+        <a href="https://www.myscheme.gov.in" target="_blank">MyScheme Portal</a>
+        <a href="https://digilocker.gov.in" target="_blank">DigiLocker</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Automated Government Scheme Recommendation System | Powered by AI | Data from National Portal of India
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Counter animation
+    const counters = document.querySelectorAll('[data-target]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounter(entry.target);
+        }
+      });
+    });
+    counters.forEach(c => observer.observe(c));
+
+    function animateCounter(el) {
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = target / 60;
+      const timer = setInterval(() => {
+        current += step;
+        if (current >= target) { current = target; clearInterval(timer); }
+        el.textContent = Math.floor(current);
+      }, 16);
+    }
+
+    function filterCategory(cat) {
+      window.location.href = `schemes.html?category=${encodeURIComponent(cat)}`;
+    }
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        e.preventDefault();
+        document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+  </script>
+</body>
+
+</html>

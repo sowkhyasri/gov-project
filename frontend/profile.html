@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile – Automated Government Scheme Recommendation System</title>
+    <meta name="description" content="Enter your personal details to get personalized scheme recommendations." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body class="dashboard-body">
+    <div class="bg-animation subtle">
+        <div class="bg-orb orb-1"></div>
+        <div class="bg-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <div class="logo-icon">🏛️</div>
+                <div class="logo-text">
+                    <span class="logo-main">GovScheme AI</span>
+                    <span class="logo-sub">Automated Scheme Recommender</span>
+                </div>
+            </a>
+            <div class="nav-links">
+                <a href="profile.html" class="nav-link active">My Profile</a>
+                <a href="schemes.html" class="nav-link">Schemes</a>
+                <span class="nav-user-badge" id="userNameBadge"></span>
+                <button class="nav-link btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-profile">
+                <div class="sidebar-avatar" id="sidebarAvatar">👤</div>
+                <div class="sidebar-name" id="sidebarName">Loading...</div>
+                <div class="sidebar-email" id="sidebarEmail"></div>
+            </div>
+
+            <!-- DigiLocker Card -->
+            <div class="digi-locker-card" id="digiLockerCard">
+                <div class="digi-header">
+                    <span class="digi-icon-badge">🔐</span>
+                    <div>
+                        <div class="digi-title">DigiLocker</div>
+                        <div class="digi-status" id="digiStatus">Not Connected</div>
+                    </div>
+                </div>
+                <button class="btn-connect-digi" id="connectDigiBtn" onclick="connectDigiLocker()">
+                    Connect DigiLocker
+                </button>
+                <div class="digi-docs" id="digiDocs" style="display:none;"></div>
+            </div>
+
+            <div class="sidebar-nav">
+                <a href="profile.html" class="sidebar-link active">
+                    <span>📋</span> My Details
+                </a>
+                <a href="schemes.html" class="sidebar-link">
+                    <span>🏛️</span> My Recommendations
+                </a>
+                <a href="schemes.html" class="sidebar-link">
+                    <span>🔍</span> Browse All Schemes
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="back-btn-container" style="padding:0;">
+                <a href="index.html" class="back-btn"><span class="back-btn-arrow">←</span> Back to Home</a>
+            </div>
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="welcomeTitle">Welcome! Let's find your schemes</h1>
+                    <p class="page-subtitle">Fill in your details below to get AI-powered scheme recommendations
+                        tailored for you</p>
+                </div>
+                <div class="profile-completion">
+                    <div class="completion-ring">
+                        <svg viewBox="0 0 36 36" width="64" height="64">
+                            <circle cx="18" cy="18" r="15.91" fill="none" stroke="#1e293b" stroke-width="3" />
+                            <circle cx="18" cy="18" r="15.91" fill="none" stroke="#6366f1" stroke-width="3"
+                                stroke-dasharray="0 100" stroke-dashoffset="25" stroke-linecap="round"
+                                id="completionCircle" />
+                        </svg>
+                        <span id="completionPct">0%</span>
+                    </div>
+                    <span class="completion-label">Profile Complete</span>
+                </div>
+            </div>
+
+            <div class="alert-box" id="alertBox" style="display:none;"></div>
+
+            <form id="profileForm" class="profile-form" novalidate>
+                <!-- Section 1: Personal Information -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="section-icon">👤</div>
+                        <div>
+                            <h2 class="form-section-title">Personal Information</h2>
+                            <p class="form-section-desc">Basic personal details for scheme eligibility matching</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-3">
+                        <div class="form-group">
+                            <label class="form-label" for="age">Age <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🎂</span>
+                                <input type="number" id="age" class="form-input" placeholder="e.g. 35" min="1" max="120"
+                                    required />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="gender">Gender <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">⚧️</span>
+                                <select id="gender" class="form-input form-select" required>
+                                    <option value="">Select gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other / Transgender</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="maritalStatus">Marital Status</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">💍</span>
+                                <select id="maritalStatus" class="form-input form-select">
+                                    <option value="Single">Single / Unmarried</option>
+                                    <option value="Married">Married</option>
+                                    <option value="Widowed">Widowed</option>
+                                    <option value="Divorced">Divorced</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="state">State <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🗺️</span>
+                                <select id="state" class="form-input form-select" required>
+                                    <option value="">Select your state</option>
+                                    <option>Andhra Pradesh</option>
+                                    <option>Arunachal Pradesh</option>
+                                    <option>Assam</option>
+                                    <option>Bihar</option>
+                                    <option>Chhattisgarh</option>
+                                    <option>Goa</option>
+                                    <option>Gujarat</option>
+                                    <option>Haryana</option>
+                                    <option>Himachal Pradesh</option>
+                                    <option>Jharkhand</option>
+                                    <option>Karnataka</option>
+                                    <option>Kerala</option>
+                                    <option>Madhya Pradesh</option>
+                                    <option>Maharashtra</option>
+                                    <option>Manipur</option>
+                                    <option>Meghalaya</option>
+                                    <option>Mizoram</option>
+                                    <option>Nagaland</option>
+                                    <option>Odisha</option>
+                                    <option>Punjab</option>
+                                    <option>Rajasthan</option>
+                                    <option>Sikkim</option>
+                                    <option>Tamil Nadu</option>
+                                    <option>Telangana</option>
+                                    <option>Tripura</option>
+                                    <option>Uttar Pradesh</option>
+                                    <option>Uttarakhand</option>
+                                    <option>West Bengal</option>
+                                    <option>Delhi</option>
+                                    <option>Jammu & Kashmir</option>
+                                    <option>Ladakh</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="district">District</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🏘️</span>
+                                <input type="text" id="district" class="form-input" placeholder="e.g. Lucknow" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Socio-Economic Details -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="section-icon">💼</div>
+                        <div>
+                            <h2 class="form-section-title">Socio-Economic Details</h2>
+                            <p class="form-section-desc">These details help identify the schemes most relevant to your
+                                situation</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="category">Social Category <span
+                                    class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🏷️</span>
+                                <select id="category" class="form-input form-select" required>
+                                    <option value="">Select category</option>
+                                    <option value="General">General</option>
+                                    <option value="OBC">OBC (Other Backward Class)</option>
+                                    <option value="SC">SC (Scheduled Caste)</option>
+                                    <option value="ST">ST (Scheduled Tribe)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="disability">Disability Status</label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">♿</span>
+                                <select id="disability" class="form-input form-select">
+                                    <option value="None">No Disability</option>
+                                    <option value="Physical">Physical Disability</option>
+                                    <option value="Visual">Visual Impairment</option>
+                                    <option value="Hearing">Hearing Impairment</option>
+                                    <option value="Intellectual">Intellectual Disability</option>
+                                    <option value="Multiple">Multiple Disabilities</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="occupation">Occupation <span
+                                    class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">⚙️</span>
+                                <select id="occupation" class="form-input form-select" required>
+                                    <option value="">Select occupation</option>
+                                    <option value="Farmer">Farmer / Agricultural Worker</option>
+                                    <option value="Labourer">Daily Wage Labourer</option>
+                                    <option value="Construction Worker">Construction Worker</option>
+                                    <option value="Domestic Worker">Domestic Worker</option>
+                                    <option value="Street Vendor">Street Vendor</option>
+                                    <option value="Artisan">Artisan / Craftsman</option>
+                                    <option value="Fisherman">Fisherman</option>
+                                    <option value="Self-Employed">Self-Employed / Freelancer</option>
+                                    <option value="Business Owner">Business Owner / Entrepreneur</option>
+                                    <option value="Private Employee">Private Sector Employee</option>
+                                    <option value="Government Employee">Government Employee</option>
+                                    <option value="Student">Student</option>
+                                    <option value="Unemployed">Unemployed / Job Seeker</option>
+                                    <option value="Retired">Retired</option>
+                                    <option value="Homemaker">Homemaker</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="location">Area Type <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🏙️</span>
+                                <select id="location" class="form-input form-select" required>
+                                    <option value="">Select area type</option>
+                                    <option value="Rural">Rural (Village)</option>
+                                    <option value="Semi-Urban">Semi-Urban (Small Town)</option>
+                                    <option value="Urban">Urban (City/Metro)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Education & Income -->
+                <div class="form-section">
+                    <div class="form-section-header">
+                        <div class="section-icon">📚</div>
+                        <div>
+                            <h2 class="form-section-title">Education & Income</h2>
+                            <p class="form-section-desc">Used for scholarship eligibility and income-based scheme
+                                matching</p>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label class="form-label" for="education">Education Level <span
+                                    class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">🎓</span>
+                                <select id="education" class="form-input form-select" required>
+                                    <option value="">Select education level</option>
+                                    <option value="Illiterate">Illiterate / No Formal Education</option>
+                                    <option value="Primary">Primary (1st - 5th)</option>
+                                    <option value="Secondary">Secondary (6th - 10th)</option>
+                                    <option value="Higher Secondary">Higher Secondary (11th - 12th)</option>
+                                    <option value="Diploma">Diploma / ITI</option>
+                                    <option value="Technical">Technical Degree (Polytechnic)</option>
+                                    <option value="Graduate">Graduate (B.A/B.Sc/B.Com/B.Tech)</option>
+                                    <option value="Post-Graduate">Post-Graduate (M.A/M.Sc/MBA/M.Tech)</option>
+                                    <option value="Doctoral">Doctoral (Ph.D)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="income">Annual Household Income (₹) <span
+                                    class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <span class="input-icon">💵</span>
+                                <select id="income" class="form-input form-select" required>
+                                    <option value="">Select income range</option>
+                                    <option value="50000">Below ₹50,000</option>
+                                    <option value="100000">₹50,001 – ₹1,00,000</option>
+                                    <option value="200000">₹1,00,001 – ₹2,00,000</option>
+                                    <option value="300000">₹2,00,001 – ₹3,00,000</option>
+                                    <option value="500000">₹3,00,001 – ₹5,00,000</option>
+                                    <option value="750000">₹5,00,001 – ₹7,50,000</option>
+                                    <option value="1000000">₹7,50,001 – ₹10,00,000</option>
+                                    <option value="9999999">Above ₹10,00,000</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="income-info-box">
+                        <span>ℹ️</span>
+                        <span>Annual household income is the total income of all earning members in your family. This is
+                            used ONLY for scheme eligibility matching and is never shared.</span>
+                    </div>
+                </div>
+
+                <!-- Submit Section -->
+                <div class="form-submit-section">
+                    <div class="submit-info">
+                        <div class="submit-icon-large">🤖</div>
+                        <div>
+                            <h3>Ready to Find Your Schemes?</h3>
+                            <p>Our AI will analyze your profile and match you with eligible government schemes from our
+                                database of 25+ central government programs.</p>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-find-schemes" id="findSchemesBtn">
+                        <span class="btn-text">🔍 Find My Eligible Schemes</span>
+                        <span class="btn-spinner" style="display:none;">
+                            <span class="spinner"></span> Analyzing...
+                        </span>
+                    </button>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>
+        // Auth guard
+        const token = localStorage.getItem('schemeToken');
+        const user = JSON.parse(localStorage.getItem('schemeUser') || '{}');
+        if (!token) window.location.href = 'login.html';
+
+        // Populate user info
+        document.getElementById('userNameBadge').textContent = user.fullName || 'User';
+        document.getElementById('sidebarName').textContent = user.fullName || 'User';
+        document.getElementById('sidebarEmail').textContent = user.email || '';
+        document.getElementById('welcomeTitle').textContent = `Welcome, ${user.fullName?.split(' ')[0] || 'Citizen'}! 👋`;
+
+        // Set avatar initials
+        const initials = (user.fullName || 'U').split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+        document.getElementById('sidebarAvatar').textContent = initials;
+
+        // Load existing profile
+        async function loadProfile() {
+            try {
+                const res = await fetch('/api/profile', {
+                    headers: { 'Authorization': 'Bearer ' + token }
+                });
+                const data = await res.json();
+                if (data.success && data.profile) {
+                    const p = data.profile;
+                    if (p.age) document.getElementById('age').value = p.age;
+                    if (p.gender) document.getElementById('gender').value = p.gender;
+                    if (p.maritalStatus) document.getElementById('maritalStatus').value = p.maritalStatus;
+                    if (p.state) document.getElementById('state').value = p.state;
+                    if (p.district) document.getElementById('district').value = p.district;
+                    if (p.category) document.getElementById('category').value = p.category;
+                    if (p.disability) document.getElementById('disability').value = p.disability;
+                    if (p.occupation) document.getElementById('occupation').value = p.occupation;
+                    if (p.location) document.getElementById('location').value = p.location;
+                    if (p.education) document.getElementById('education').value = p.education;
+                    if (p.income) document.getElementById('income').value = p.income;
+                    updateCompletion();
+                }
+            } catch (e) { /* no saved profile */ }
+        }
+        loadProfile();
+
+        // Profile completion
+        const requiredFields = ['age', 'gender', 'state', 'category', 'occupation', 'location', 'education', 'income'];
+        document.querySelectorAll('.form-input').forEach(el => {
+            el.addEventListener('input', updateCompletion);
+            el.addEventListener('change', updateCompletion);
+        });
+
+        function updateCompletion() {
+            const filled = requiredFields.filter(id => {
+                const el = document.getElementById(id);
+                return el && el.value && el.value !== '';
+            }).length;
+            const pct = Math.round((filled / requiredFields.length) * 100);
+            document.getElementById('completionPct').textContent = pct + '%';
+            const circle = document.getElementById('completionCircle');
+            circle.setAttribute('stroke-dasharray', pct + ' 100');
+            circle.style.stroke = pct >= 80 ? '#22c55e' : pct >= 50 ? '#f97316' : '#6366f1';
+        }
+
+        // DigiLocker Integration
+        async function connectDigiLocker() {
+            const btn = document.getElementById('connectDigiBtn');
+            btn.textContent = '⏳ Connecting...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch('/api/digilocker/connect', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' }
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    document.getElementById('digiStatus').textContent = 'Connected ✓';
+                    document.getElementById('digiStatus').style.color = '#22c55e';
+                    btn.style.display = 'none';
+
+                    const docsDiv = document.getElementById('digiDocs');
+                    docsDiv.style.display = 'block';
+                    docsDiv.innerHTML = data.digilockerData.documents.map(doc => `
+            <div class="digi-doc-item">
+              <span class="doc-check">✓</span>
+              <span>${doc.type}</span>
+              <span class="doc-available">Available</span>
+            </div>
+          `).join('');
+                }
+            } catch (e) {
+                btn.textContent = 'Connect DigiLocker';
+                btn.disabled = false;
+            }
+        }
+
+        // Form submit
+        document.getElementById('profileForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            const fields = {
+                age: document.getElementById('age').value,
+                gender: document.getElementById('gender').value,
+                maritalStatus: document.getElementById('maritalStatus').value,
+                state: document.getElementById('state').value,
+                district: document.getElementById('district').value,
+                category: document.getElementById('category').value,
+                disability: document.getElementById('disability').value,
+                occupation: document.getElementById('occupation').value,
+                location: document.getElementById('location').value,
+                education: document.getElementById('education').value,
+                income: document.getElementById('income').value
+            };
+
+            if (!fields.age || !fields.gender || !fields.category || !fields.occupation || !fields.location || !fields.education || !fields.income) {
+                showAlert('Please fill all required fields marked with *', 'error');
+                return;
+            }
+
+            setBtnLoading(true);
+
+            try {
+                // Save profile
+                await fetch('/api/profile/save', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(fields)
+                });
+
+                // Get recommendations
+                const recRes = await fetch('/api/schemes/recommend', {
+                    method: 'POST',
+                    headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(fields)
+                });
+                const recData = await recRes.json();
+
+                // Store and redirect
+                localStorage.setItem('schemeResults', JSON.stringify(recData));
+                localStorage.setItem('schemeProfile', JSON.stringify(fields));
+                window.location.href = 'schemes.html';
+
+            } catch (err) {
+                showAlert('Error connecting to server. Please try again.', 'error');
+                setBtnLoading(false);
+            }
+        });
+
+        function setBtnLoading(loading) {
+            const btn = document.getElementById('findSchemesBtn');
+            btn.querySelector('.btn-text').style.display = loading ? 'none' : 'inline';
+            btn.querySelector('.btn-spinner').style.display = loading ? 'flex' : 'none';
+            btn.disabled = loading;
+        }
+
+        function showAlert(msg, type) {
+            const box = document.getElementById('alertBox');
+            box.className = `alert-box alert-${type}`;
+            box.textContent = msg;
+            box.style.display = 'block';
+            box.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+
+</html>
